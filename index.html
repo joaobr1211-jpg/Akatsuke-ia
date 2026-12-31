@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akatsuki AI</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #090910;
+  color: #eee;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+header {
+  padding: 20px;
+  border-bottom: 1px solid #292033;
+  text-align: center;
+}
+h1 { color: #c18aff; margin: 0; }
+.status { color: #8c8c9b; font-size: 12px; margin-top: 7px; }
+main {
+  flex: 1;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.avatar {
+  text-align: center;
+  font-size: 55px;
+  margin-top: 35px;
+}
+.welcome { text-align: center; color: #c9c4d5; }
+.message {
+  padding: 13px;
+  border-radius: 13px;
+  max-width: 85%;
+  line-height: 1.5;
+}
+.ai { background: #21182d; align-self: flex-start; }
+.user { background: #493064; align-self: flex-end; }
+footer {
+  display: flex;
+  gap: 8px;
+  padding: 15px;
+  border-top: 1px solid #292033;
+}
+input {
+  flex: 1;
+  min-width: 0;
+  background: #171520;
+  border: 1px solid #393044;
+  color: white;
+  padding: 13px;
+  border-radius: 10px;
+}
+button {
+  background: #914bc1;
+  color: white;
+  border: 0;
+  padding: 12px 17px;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>AKATSUKI AI</h1>
+  <div class="status">PROTÓTIPO • SISTEMA INICIALIZADO</div>
+</header>
+<main id="chat">
+  <div class="avatar">◈</div>
+  <div class="welcome">
+    <h2>Akatsuki</h2>
+    <p>Inteligência em desenvolvimento.</p>
+  </div>
+  <div class="message ai">
+    Finalmente você apareceu. Meu sistema ainda está em construção. Não espere milagres... por enquanto.
+  </div>
+</main>
+<footer>
+  <input id="msg" placeholder="Digite uma mensagem..." />
+  <button onclick="send()">Enviar</button>
+</footer>
+<script>
+function send() {
+  const input = document.getElementById("msg");
+  const chat = document.getElementById("chat");
+  const value = input.value.trim();
+  if (!value) return;
+
+  const message = document.createElement("div");
+  message.className = "message user";
+  message.textContent = value;
+  chat.appendChild(message);
+  input.value = "";
+}
+</script>
+</body>
+</html>
